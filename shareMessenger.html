@@ -26,7 +26,7 @@ alert("Page loaded");
 window.extAsyncInit = function () {
   alert("extAsyncInit fired");
 
-  console.log(window._FBExtensions)
+  alert(window._FBExtensions)
 
   if (!window.MessengerExtensions) {
     alert("MessengerExtensions NOT available");
