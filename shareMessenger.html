@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Debug Webview</title>
+</head>
+
+<body>
+
+<button onclick="closeWebview()">Close</button>
+
+<script>
+alert("Page loaded");
+
+(function(d, s, id){
+  var js, fjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) return;
+  js = d.createElement(s);
+  js.id = id;
+  js.src = "https://connect.facebook.net/en_US/messenger.Extensions.js";
+  fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'Messenger'));
+</script>
+
+<script>
+window.extAsyncInit = function () {
+  alert("extAsyncInit fired");
+
+  if (!window.MessengerExtensions) {
+    alert("MessengerExtensions NOT available");
+    return;
+  }
+
+  MessengerExtensions.getSupportedFeatures(
+    function success(result) {
+      alert("Supported features: " + JSON.stringify(result));
+    },
+    function error(err) {
+      alert("getSupportedFeatures error: " + JSON.stringify(err));
+    }
+  );
+};
+
+function closeWebview() {
+  alert("Close button clicked");
+
+  if (!window.MessengerExtensions) {
+    alert("MessengerExtensions is undefined");
+    return;
+  }
+
+  MessengerExtensions.requestCloseBrowser(
+    function success() {
+      alert("Webview closed successfully");
+    },
+    function error(err) {
+      alert("Close failed: " + JSON.stringify(err));
+    }
+  );
+}
+</script>
+
+</body>
+</html>
